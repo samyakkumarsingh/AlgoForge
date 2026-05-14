@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: algoforge_postgres
+    environment:
+      POSTGRES_USER: algoforge_user
+      POSTGRES_PASSWORD: algoforge_password
+      POSTGRES_DB: algoforge_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:
